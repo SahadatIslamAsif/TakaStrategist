@@ -1,0 +1,23 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /TakaStrategist/
+
+# Block direct access to sensitive files
+<FilesMatch "^\.env|\.gitignore|\.htaccess|composer\.(json|lock)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Block direct access to html & PHP source folders
+RewriteRule ^html/ index.php [L]
+RewriteRule ^(config|controller|service|repo|model|helpers)/ index.php [L]
+
+# Serve real static files and directories directly
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route everything else through index.php
+RewriteRule ^ index.php [QSA,L]

@@ -1,0 +1,148 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #334155; /* consistent background */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+}
+
+/* Home button */
+.home-btn {
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  background: #667eea;
+  color: white;
+  padding: 12px 40px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.home-btn:hover {
+  background: #5568d3;
+  transform: scale(1.05);
+}
+
+.container {
+  max-width: 800px;
+  width: 100%;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  padding: 60px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #667eea;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 2.2rem;
+  color: #1a202c;
+  margin-bottom: 20px;
+}
+
+.intro-text {
+  margin-bottom: 25px;
+  font-size: 1.1rem;
+  color: #4a5568;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #4a5568;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 1rem;
+  color: #1a202c;
+  background: #f8fafc;
+  transition: border 0.2s;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #667eea;
+  outline: none;
+}
+
+button {
+  background: #667eea;
+  color: white;
+  padding: 12px 40px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background: #5568d3;
+  transform: scale(1.05);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+#contactResult {
+  margin-top: 12px;
+  font-size: 1rem;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 50px;
+  padding-top: 30px;
+  border-top: 2px solid #e2e8f0;
+}
+
+.footer-links {
+  margin-top: 15px;
+}
+
+.footer-links a {
+  color: #667eea;
+  text-decoration: none;
+  margin: 0 15px;
+  font-size: 1rem;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.copyright {
+  color: #718096;
+  font-size: 0.95rem;
+  margin-top: 15px;
+}

@@ -1,0 +1,141 @@
+/* ANALYTICS STATS GRID */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-color-hover);
+}
+
+.stat-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+/* CHARTS GRID */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.chart-card {
+  margin-bottom: 0;
+}
+
+.chart-header {
+  margin-bottom: 20px;
+}
+
+.chart-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.chart-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* CHART CONTAINERS */
+.chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+.large-chart-container {
+  position: relative;
+  height: 380px;
+  width: 100%;
+}
+
+.chart-container canvas,
+.large-chart-container canvas {
+  max-width: 100%;
+  height: 100% !important;
+}
+
+/* RESPONSIVE - LARGE TABLET */
+@media (max-width: 1200px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* RESPONSIVE - TABLET */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+  }
+  
+  .stat-card {
+    padding: 16px;
+  }
+  
+  .stat-value {
+    font-size: 1.75rem;
+  }
+  
+  .chart-container {
+    height: 260px;
+  }
+  
+  .large-chart-container {
+    height: 320px;
+  }
+  
+  .chart-title {
+    font-size: 1.1rem;
+  }
+}
+
+/* RESPONSIVE - MOBILE */
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .chart-title {
+    font-size: 1rem;
+  }
+  
+  .chart-container {
+    height: 240px;
+  }
+  
+  .large-chart-container {
+    height: 280px;
+  }
+  
+  .stat-value {
+    font-size: 1.5rem;
+  }
+}

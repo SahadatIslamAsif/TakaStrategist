@@ -1,0 +1,130 @@
+/* GET STARTED PAGE */
+body {
+  background: radial-gradient(circle at top, var(--bg-primary), #020617);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* WRAPPER */
+.wrapper {
+  text-align: center;
+  padding: 40px 20px; /* ✅ Combined wrapper + content padding */
+  animation: fadeIn 1s ease-out;
+  max-width: 700px;
+}
+
+/* LOGO */
+.wrapper h1 {
+  font-size: 5rem;
+  font-weight: 800;
+  letter-spacing: -2px;
+  background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 20px;
+  user-select: none;
+  line-height: 1.1;
+}
+
+/* SUBTITLE & DESCRIPTION */
+.subtitle {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.description {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0 auto 48px; /* ✅ Fixed: proper margin shorthand */
+}
+
+/* BUTTONS */
+.button-group {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ✅ REMOVED: Let base.css handle button styles */
+/* The .btn class from base.css already has all the styling */
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE - TABLET */
+@media (max-width: 768px) {
+  .wrapper h1 {
+    font-size: 3.8rem;
+  }
+  
+  .subtitle {
+    font-size: 1.3rem;
+  }
+  
+  .description {
+    font-size: 1rem;
+    margin-bottom: 40px;
+  }
+}
+
+/* RESPONSIVE - MOBILE */
+@media (max-width: 480px) {
+  .wrapper {
+    padding: 30px 16px; /* ✅ Simplified */
+  }
+  
+  .wrapper h1 {
+    font-size: 3rem;
+    letter-spacing: -1px;
+  }
+  
+  .subtitle {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+  }
+  
+  .description {
+    font-size: 0.95rem;
+    margin-bottom: 32px;
+  }
+  
+  .button-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 360px) {
+  .wrapper h1 {
+    font-size: 2.5rem;
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+  }
+  
+  .description {
+    font-size: 0.9rem;
+  }
+}

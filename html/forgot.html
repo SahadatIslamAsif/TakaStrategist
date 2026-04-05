@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reset Password - TakaStrategist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/TakaStrategist/css/base.css">
+  <link rel="stylesheet" href="/TakaStrategist/css/auth.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-logo">TakaStrategist</div>
+
+    <div class="auth-card">
+
+      <!-- Step 1: Enter email -->
+      <div id="step1">
+        <h2>Forgot Password?</h2>
+        <p class="muted">Enter your email and we'll send you a reset link.</p>
+        <div id="step1Message"></div>
+        <div class="form-row">
+          <label>Email Address</label>
+          <input id="forgotEmail" type="email" placeholder="you@example.com" required autofocus>
+        </div>
+        <div class="form-actions">
+          <button class="btn full-btn" id="requestBtn" onclick="requestToken()">Send Reset Link</button>
+        </div>
+      </div>
+
+      <!-- Step 1 success: email sent confirmation -->
+      <div id="step1Success" style="display:none; text-align:center;">
+        <div style="font-size:3rem; margin-bottom:16px;">&#128231;</div>
+        <h2>Check your inbox!</h2>
+        <p class="muted" id="step1SuccessMsg">We've sent a password reset link to your email.</p>
+        <p style="font-size:0.85rem; color:#64748b; margin-top:16px; line-height:1.6;">
+          Didn't receive it? Check your spam folder, or
+          <a href="#" onclick="backToStep1(); return false;" style="color:#6366f1; text-decoration:none; font-weight:600;">try again</a>.
+        </p>
+        <div id="devTokenBox" style="display:none; margin-top:24px; background:rgba(99,102,241,0.1); border:1px solid rgba(99,102,241,0.3); border-radius:8px; padding:14px 16px; text-align:left;">
+          <div style="font-weight:600; color:#6366f1; margin-bottom:6px; font-size:0.85rem;">Dev mode — email not sent. Use this token to test:</div>
+          <div id="devTokenValue" style="font-family:monospace; color:#f1f5f9; letter-spacing:1px; font-size:0.88rem; word-break:break-all;"></div>
+          <button onclick="useDevToken()" style="margin-top:10px; background:#6366f1; color:white; border:none; padding:8px 16px; border-radius:6px; cursor:pointer; font-size:0.85rem; font-weight:600; font-family:inherit;">Use this token now</button>
+        </div>
+      </div>
+
+      <!-- Step 2: New password form -->
+      <div id="step2" style="display:none;">
+        <h2>Set New Password</h2>
+        <p class="muted">Choose a strong new password for your account.</p>
+        <div id="step2Message"></div>
+        <input id="resetToken" type="hidden">
+        <div class="form-row">
+          <label>New Password</label>
+          <input id="newPassword" type="password" placeholder="Minimum 8 characters" required minlength="8">
+        </div>
+        <div style="margin-bottom:20px;">
+          <div style="display:flex; gap:4px; margin-bottom:5px;">
+            <div class="bar-seg" id="seg1" style="flex:1;height:4px;border-radius:2px;background:#334155;transition:background 0.3s;"></div>
+            <div class="bar-seg" id="seg2" style="flex:1;height:4px;border-radius:2px;background:#334155;transition:background 0.3s;"></div>
+            <div class="bar-seg" id="seg3" style="flex:1;height:4px;border-radius:2px;background:#334155;transition:background 0.3s;"></div>
+            <div class="bar-seg" id="seg4" style="flex:1;height:4px;border-radius:2px;background:#334155;transition:background 0.3s;"></div>
+          </div>
+          <div id="strengthLabel" style="font-size:0.8rem; margin-top:2px; color:#64748b; min-height:16px;"></div>
+          <div id="strengthRequirements" style="font-size:0.78rem; color:#64748b; margin-top:6px; line-height:1.6; display:none;">
+            Must include: uppercase, lowercase, number, special character (!@#$ etc.)
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Confirm New Password</label>
+          <input id="confirmPassword" type="password" placeholder="Re-enter your new password" required minlength="8">
+        </div>
+        <div class="form-actions">
+          <button class="btn full-btn" id="resetBtn" onclick="resetPassword()">Reset Password</button>
+        </div>
+      </div>
+
+      <div class="auth-links">
+        <a href="/TakaStrategist/login">Back to Login</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const params = new URLSearchParams(window.location.search);
+        const token  = params.get('token');
+        if (token) {
+            document.getElementById('resetToken').value = token;
+            showStep('step2');
+        }
+        const pwdInput = document.getElementById('newPassword');
+        if (pwdInput) pwdInput.addEventListener('input', updateStrength);
+    });
+
+    function showStep(stepId) {
+        ['step1', 'step1Success', 'step2'].forEach(id => {
+            document.getElementById(id).style.display = id === stepId ? 'block' : 'none';
+        });
+    }
+
+    function backToStep1() {
+        document.getElementById('step1Message').innerHTML = '';
+        const btn = document.getElementById('requestBtn');
+        btn.disabled    = false;
+        btn.textContent = 'Send Reset Link';
+        showStep('step1');
+        document.getElementById('forgotEmail').focus();
+    }
+
+    async function requestToken() {
+        const email  = document.getElementById('forgotEmail').value.trim();
+        const msgDiv = document.getElementById('step1Message');
+        const btn    = document.getElementById('requestBtn');
+
+        if (!email)               { showMsg(msgDiv, 'Please enter your email address.', 'error'); return; }
+        if (!isValidEmail(email)) { showMsg(msgDiv, 'Please enter a valid email address.', 'error'); return; }
+
+        btn.disabled    = true;
+        btn.textContent = 'Sending...';
+        msgDiv.innerHTML = '';
+
+        try {
+            const res  = await fetch('/TakaStrategist/api/forgot', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ step: 'request', email })
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                document.getElementById('step1SuccessMsg').textContent =
+                    `We've sent a password reset link to ${email}. Click the link in the email to reset your password.`;
+                showStep('step1Success');
+                if (data.token) {
+                    document.getElementById('devTokenValue').textContent = data.token;
+                    document.getElementById('devTokenBox').style.display = 'block';
+                    window._devToken = data.token;
+                }
+            } else {
+                showMsg(msgDiv, data.message || 'Something went wrong. Please try again.', 'error');
+                btn.disabled    = false;
+                btn.textContent = 'Send Reset Link';
+            }
+        } catch (err) {
+            showMsg(msgDiv, 'Network error. Please check your connection and try again.', 'error');
+            btn.disabled    = false;
+            btn.textContent = 'Send Reset Link';
+        }
+    }
+
+    function useDevToken() {
+        if (window._devToken) {
+            document.getElementById('resetToken').value = window._devToken;
+            showStep('step2');
+            document.getElementById('newPassword').focus();
+        }
+    }
+
+    async function resetPassword() {
+        const token   = document.getElementById('resetToken').value.trim();
+        const newPwd  = document.getElementById('newPassword').value;
+        const confirm = document.getElementById('confirmPassword').value;
+        const msgDiv  = document.getElementById('step2Message');
+        const btn     = document.getElementById('resetBtn');
+
+        msgDiv.innerHTML = '';
+
+        if (!token)            { showMsg(msgDiv, 'Reset token is missing. Please use the link from your email.', 'error'); return; }
+        if (!newPwd)           { showMsg(msgDiv, 'Please enter a new password.', 'error'); return; }
+        if (newPwd.length < 8) { showMsg(msgDiv, 'Password must be at least 8 characters long.', 'error'); return; }
+        if (!/[A-Z]/.test(newPwd) || !/[a-z]/.test(newPwd) || !/[0-9]/.test(newPwd) || !/[^A-Za-z0-9]/.test(newPwd)) {
+            showMsg(msgDiv, 'Password must contain uppercase, lowercase, number and special character.', 'error'); return;
+        }
+        if (newPwd !== confirm) { showMsg(msgDiv, 'Passwords do not match.', 'error'); document.getElementById('confirmPassword').focus(); return; }
+
+        btn.disabled    = true;
+        btn.textContent = 'Resetting...';
+
+        try {
+            const res  = await fetch('/TakaStrategist/api/forgot', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ step: 'reset', token, new_password: newPwd, confirm_password: confirm })
+            });
+            const data = await res.json();
+            if (data.success) {
+                showMsg(msgDiv, data.message + ' Redirecting to login...', 'success');
+                setTimeout(() => window.location.href = '/TakaStrategist/login', 2500);
+            } else {
+                showMsg(msgDiv, data.message || 'Reset failed. Please try again.', 'error');
+                btn.disabled    = false;
+                btn.textContent = 'Reset Password';
+            }
+        } catch (err) {
+            showMsg(msgDiv, 'Network error. Please try again.', 'error');
+            btn.disabled    = false;
+            btn.textContent = 'Reset Password';
+        }
+    }
+
+    function updateStrength() {
+        const pwd   = document.getElementById('newPassword').value;
+        const segs  = ['seg1','seg2','seg3','seg4'].map(id => document.getElementById(id));
+        const label = document.getElementById('strengthLabel');
+        const reqs  = document.getElementById('strengthRequirements');
+        let score = 0;
+        if (pwd.length >= 8)          score++;
+        if (/[A-Z]/.test(pwd))        score++;
+        if (/[0-9]/.test(pwd))        score++;
+        if (/[^A-Za-z0-9]/.test(pwd)) score++;
+        const colors = ['#ef4444','#f59e0b','#eab308','#10b981'];
+        const labels = ['Weak','Fair','Good','Strong'];
+        segs.forEach((seg, i) => { seg.style.background = i < score ? colors[score - 1] : '#334155'; });
+        if (pwd.length > 0) {
+            label.textContent  = labels[score - 1] || '';
+            label.style.color  = colors[score - 1];
+            reqs.style.display = score < 4 ? 'block' : 'none';
+        } else {
+            label.textContent  = '';
+            reqs.style.display = 'none';
+        }
+    }
+
+    function isValidEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+
+    function showMsg(el, msg, type) {
+        const c = {
+            error:   { bg:'rgba(239,68,68,0.1)',   border:'rgba(239,68,68,0.3)',   text:'#ef4444' },
+            success: { bg:'rgba(16,185,129,0.1)',   border:'rgba(16,185,129,0.3)', text:'#10b981' },
+            info:    { bg:'rgba(99,102,241,0.1)',   border:'rgba(99,102,241,0.3)', text:'#6366f1' }
+        }[type] || { bg:'rgba(99,102,241,0.1)', border:'rgba(99,102,241,0.3)', text:'#6366f1' };
+        el.innerHTML = `<div style="background:${c.bg};border:1px solid ${c.border};color:${c.text};padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:0.9rem;line-height:1.5;">${msg}</div>`;
+    }
+  </script>
+</body>
+</html>

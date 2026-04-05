@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics - TakaStrategist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/TakaStrategist/css/base.css">
+  <link rel="stylesheet" href="/TakaStrategist/css/sidebar.css">
+  <link rel="stylesheet" href="/TakaStrategist/css/dashboard.css">
+  <link rel="stylesheet" href="/TakaStrategist/css/analytics.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-brand">TakaStrategist</div>
+      <nav class="sidebar-nav">
+        <a href="/TakaStrategist/dashboard"    class="nav-link">Dashboard</a>
+        <a href="/TakaStrategist/analytics"    class="nav-link active">Analytics</a>
+        <a href="/TakaStrategist/profile"      class="nav-link">My Profile</a>
+        <a href="/TakaStrategist/budget-goals" class="nav-link">Budget Goals</a>
+        <a href="#" onclick="logout(); return false;" class="nav-link">Logout</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <main id="mainContent" class="main-content">
+    <div class="content-inner">
+      <div class="topbar">
+        <button id="sidebarToggle" class="hamburger">&#9776;</button>
+        <div class="page-title">Analytics</div>
+      </div>
+
+      <div class="page-content">
+        <div id="analyticsContent"></div>
+      </div>
+
+      <footer class="site-footer">
+        <div class="copyright">&copy; 2025 TakaStrategist - Your Smart Personal Finance Assistant</div>
+        <div class="footer-links">
+          <a href="/TakaStrategist/about">About</a>
+          <a href="/TakaStrategist/contact">Contact</a>
+          <a href="/TakaStrategist/privacy">Privacy</a>
+          <a href="/TakaStrategist/terms">Terms</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="/TakaStrategist/js/utils.js"></script>
+  <script src="/TakaStrategist/js/sidebar.js"></script>
+  <script src="/TakaStrategist/js/toast.js"></script>
+  <script src="/TakaStrategist/js/analytics.js"></script>
+</body>
+</html>

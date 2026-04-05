@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - TakaStrategist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/TakaStrategist/css/base.css">
+  <link rel="stylesheet" href="/TakaStrategist/css/auth.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-logo">TakaStrategist Admin</div>
+
+    <div class="auth-card">
+      <h2>Admin Login</h2>
+      <p class="muted">Restricted access - Admin only</p>
+
+      <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+      <form id="adminLoginForm" action="/TakaStrategist/api/admin/login" method="POST">
+        <div class="form-row">
+          <label>Email</label>
+          <input type="email" id="email" name="email" placeholder="admin@TakaStrategist.com" required autofocus>
+        </div>
+
+        <div class="form-row">
+          <label>Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="full-btn">Log In as Admin</button>
+        </div>
+      </form>
+
+      <div class="auth-links">
+        <a href="/TakaStrategist/dashboard">Back to TakaStrategist</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const error  = params.get('error');
+    if (error) {
+      const el = document.getElementById('errorMessage');
+      el.textContent   = decodeURIComponent(error);
+      el.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

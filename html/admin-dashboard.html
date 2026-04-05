@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - TakaStrategist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/TakaStrategist/css/base.css">
+  <link rel="stylesheet" href="/TakaStrategist/css/sidebar.css">
+  <link rel="stylesheet" href="/TakaStrategist/css/admin-dashboard.css">
+</head>
+<body>
+  <div class="admin-wrapper">
+
+    <div class="admin-sidebar">
+      <div class="sidebar-brand">TakaStrategist</div>
+      <div class="admin-nav-links">
+        <a class="admin-nav-link" data-tab="users">Users</a>
+        <a class="admin-nav-link" data-tab="messages">Messages</a>
+      </div>
+    </div>
+
+    <div class="admin-main">
+      <div class="admin-header">
+        <h1>Admin Dashboard</h1>
+        <button class="logout-btn" data-action="logout">Logout</button>
+      </div>
+
+      <div class="admin-content">
+        <div class="stats-container">
+          <div class="stat-box">
+            <div class="stat-number" id="totalUsers">0</div>
+            <div class="stat-label">Total Users</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number" id="totalMessages">0</div>
+            <div class="stat-label">Contact Messages</div>
+          </div>
+        </div>
+
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="users">Users</button>
+          <button class="tab-btn" data-tab="messages">Messages</button>
+        </div>
+
+        <div id="users" class="tab-content active">
+          <div class="card">
+            <h3>All Users</h3>
+            <div style="overflow-x: auto;">
+              <table class="users-table">
+                <thead>
+                  <tr>
+                    <th>Email</th>
+                    <th>Full Name</th>
+                    <th>Status</th>
+                    <th>Joined Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                  <tr><td colspan="5"><h3 style="text-align: center; color: #94a3b8;">Loading...</h3></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="messages" class="tab-content">
+          <div class="card">
+            <h3>Contact Messages</h3>
+            <div style="overflow-x: auto;">
+              <table class="messages-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="messagesTableBody">
+                  <tr><td colspan="5"><h3 style="text-align: center; color: #94a3b8;">Loading...</h3></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/TakaStrategist/js/utils.js"></script>
+  <script src="/TakaStrategist/js/toast.js"></script>
+  <script src="/TakaStrategist/js/admin-dashboard.js"></script>
+</body>
+</html>

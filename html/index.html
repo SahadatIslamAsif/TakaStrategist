@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - TakaStrategist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/TakaStrategist/css/base.css">
+  <link rel="stylesheet" href="/TakaStrategist/css/sidebar.css">
+  <link rel="stylesheet" href="/TakaStrategist/css/dashboard.css">
+</head>
+<body>
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-brand">TakaStrategist</div>
+      <nav class="sidebar-nav">
+        <a href="/TakaStrategist/dashboard"    class="nav-link active">Dashboard</a>
+        <a href="/TakaStrategist/analytics"    class="nav-link">Analytics</a>
+        <a href="/TakaStrategist/profile"      class="nav-link">My Profile</a>
+        <a href="/TakaStrategist/budget-goals" class="nav-link">Budget Goals</a>
+        <a href="#" onclick="logout(); return false;" class="nav-link">Logout</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <main id="mainContent" class="main-content">
+    <div class="content-inner">
+      <div class="topbar">
+        <button id="sidebarToggle" class="hamburger">&#9776;</button>
+        <div class="page-title">Dashboard</div>
+      </div>
+
+      <div class="page-content">
+        <div class="header">
+          <h1>TakaStrategist</h1>
+          <div class="header-controls">
+            <select class="month-selector" id="monthFilter" onchange="filterByMonth()">
+              <option value="all">All Time</option>
+            </select>
+            <button class="btn" id="btnAdd">+ Add Transaction</button>
+          </div>
+        </div>
+
+        <div class="form-container" id="formContainer">
+          <h2>Add Transaction</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Type</label>
+              <select id="type">
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Amount</label>
+              <input type="number" id="amount" placeholder="0.00" step="0.01" min="0">
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="category">
+                <option value="">Select category</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="date">
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label>Description (Optional)</label>
+              <input type="text" id="description" placeholder="Enter description">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" id="btnSubmit">Add Transaction</button>
+            <button class="btn btn-secondary" id="btnCancel">Cancel</button>
+          </div>
+        </div>
+
+        <div class="summary-cards">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Total Income</div>
+                <div class="card-value income" id="totalIncome">&#2547;0.00</div>
+              </div>
+              <div class="icon icon-income">&#8593;</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Total Expenses</div>
+                <div class="card-value expense" id="totalExpense">&#2547;0.00</div>
+              </div>
+              <div class="icon icon-expense">&#8595;</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Balance</div>
+                <div class="card-value balance" id="balance">&#2547;0.00</div>
+              </div>
+              <div class="icon icon-balance">&#2547;</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Monthly Records</h3>
+          <div class="monthly-summary" id="monthlySummary"></div>
+        </div>
+
+        <div class="categories-grid">
+          <div class="card">
+            <h3>Expense Categories</h3>
+            <div id="expenseCategories"></div>
+          </div>
+          <div class="card">
+            <h3>Income Categories</h3>
+            <div id="incomeCategories"></div>
+          </div>
+        </div>
+
+        <div class="card" id="transactionsCard">
+          <h3>Recent Transactions</h3>
+          <div id="transactionsContainer"></div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <div class="copyright">&copy; 2025 TakaStrategist - Your Smart Personal Finance Assistant</div>
+        <div class="footer-links">
+          <a href="/TakaStrategist/about">About</a>
+          <a href="/TakaStrategist/contact">Contact</a>
+          <a href="/TakaStrategist/privacy">Privacy</a>
+          <a href="/TakaStrategist/terms">Terms</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="/TakaStrategist/js/utils.js"></script>
+  <script src="/TakaStrategist/js/sidebar.js"></script>
+  <script src="/TakaStrategist/js/toast.js"></script>
+  <script src="/TakaStrategist/js/search.js"></script>
+  <script src="/TakaStrategist/js/dashboard.js"></script>
+</body>
+</html>

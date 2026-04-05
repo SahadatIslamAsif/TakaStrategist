@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - TakaStrategist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/TakaStrategist/css/base.css">
+  <link rel="stylesheet" href="/TakaStrategist/css/auth.css">
+  <style>
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      margin-top: -8px;
+    }
+    .remember-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .remember-row label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      margin: 0;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-logo">TakaStrategist</div>
+
+    <div class="auth-card">
+      <h2>Welcome Back</h2>
+      <p class="muted">Log in to continue to your dashboard</p>
+
+      <div id="errorMessage"   class="error-message"   style="display: none;"></div>
+      <div id="successMessage" class="success-message" style="display: none;"></div>
+
+      <form id="loginForm" action="/TakaStrategist/api/login" method="POST">
+        <div class="form-row">
+          <label>Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required autofocus>
+        </div>
+
+        <div class="form-row">
+          <label>Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <div class="remember-row">
+          <input type="checkbox" id="remember_me" name="remember_me" value="1">
+          <label for="remember_me">Remember me for 30 days</label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="full-btn">Log In</button>
+        </div>
+      </form>
+
+      <div class="auth-links">
+        <a href="/TakaStrategist/forgot">Forgot password?</a>
+        <a href="/TakaStrategist/register">Create account</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    const error = params.get('error');
+    if (error) {
+      const el = document.getElementById('errorMessage');
+      el.textContent   = decodeURIComponent(error);
+      el.style.display = 'block';
+    }
+
+    const success = params.get('success');
+    if (success) {
+      const el = document.getElementById('successMessage');
+      el.textContent   = decodeURIComponent(success);
+      el.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

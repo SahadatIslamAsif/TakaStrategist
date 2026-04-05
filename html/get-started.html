@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakaStrategist - Your Smart Personal Finance Assistant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/TakaStrategist/css/base.css">
+  <link rel="stylesheet" href="/TakaStrategist/css/get-started.css">
+  <style>
+    .features {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+      opacity: 0.7;
+    }
+    .feature-pill {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+    .nav-links {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      display: flex;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+  </style>
+</head>
+<body>
+
+  <div class="nav-links">
+    <a href="/TakaStrategist/about">About</a>
+    <a href="/TakaStrategist/contact">Contact</a>
+    <a href="/TakaStrategist/privacy">Privacy</a>
+  </div>
+
+  <div class="wrapper">
+    <h1>TakaStrategist</h1>
+    <p class="subtitle">Your Smart Personal Finance Assistant</p>
+    <p class="description">Track expenses, manage budgets, and reach your financial goals with ease</p>
+
+    <div class="button-group">
+      <a href="/TakaStrategist/register" class="btn btn-primary">Get Started Free</a>
+      <a href="/TakaStrategist/login"    class="btn btn-secondary">Login</a>
+    </div>
+
+    <div class="features">
+      <span class="feature-pill">Analytics</span>
+      <span class="feature-pill">Budget Goals</span>
+      <span class="feature-pill">Transaction Tracking</span>
+      <span class="feature-pill">Secure</span>
+      <span class="feature-pill">Responsive</span>
+    </div>
+  </div>
+
+</body>
+</html>

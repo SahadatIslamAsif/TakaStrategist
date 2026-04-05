@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - TakaStrategist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/TakaStrategist/css/contact.css">
+</head>
+<body>
+  <a href="/TakaStrategist/dashboard" class="home-btn">Home</a>
+
+  <div class="container">
+    <div class="header">
+      <div class="logo">TakaStrategist</div>
+      <h1>Contact Us</h1>
+    </div>
+
+    <div class="content">
+      <p class="intro-text">Have a question, feedback, or idea? Send us a message — we'd love to hear from you!</p>
+
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="contactName">Your Name</label>
+          <input id="contactName" type="text" placeholder="Full name" required>
+        </div>
+        <div class="form-group">
+          <label for="contactEmail">Email</label>
+          <input id="contactEmail" type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" rows="6" placeholder="Write your message..." required></textarea>
+        </div>
+        <button type="button" id="sendBtn">Send Message</button>
+        <div id="contactResult"></div>
+      </form>
+    </div>
+
+    <div class="footer">
+      <div class="footer-links">
+        <a href="/TakaStrategist/about">About</a>
+        <a href="/TakaStrategist/privacy">Privacy</a>
+        <a href="/TakaStrategist/terms">Terms</a>
+      </div>
+      <div class="copyright">&copy; 2025 TakaStrategist - Your Smart Personal Finance Assistant</div>
+    </div>
+  </div>
+
+  <script src="/TakaStrategist/js/utils.js"></script>
+  <script src="/TakaStrategist/js/contact.js"></script>
+</body>
+</html>
