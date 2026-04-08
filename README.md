@@ -440,9 +440,9 @@ This single file creates the database, all 8 tables, seeds the default categorie
 
 ## Author
 
-**Md Sahadat Islam**
-Student — American International University-Bangladesh (AIUB)
-Student ID: 22-49395-3
+**Md Sahadat Islam**<br>
+Student — American International University-Bangladesh (AIUB)<br>
+Student ID: 22-49395-3<br>
 GitHub: [@SahadatIslamAsif](https://github.com/SahadatIslamAsif)
 
 ---
